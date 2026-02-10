@@ -14,16 +14,16 @@ npm run lint      # eslint
 
 ## Stack
 
-| What               | Why                                                            |
-| ------------------ | -------------------------------------------------------------- |
-| React 19 + TS      | UI library. TypeScript because this is a Tech Lead role (more on this below) |
-| Vite               | Fast DX, native ESM                                            |
-| TanStack Router    | File-based routing with type-safe params and loader prefetch   |
-| TanStack Query v5  | Server state + 1h cache as required by the spec                |
-| Zustand            | Cart count — small, simple, persisted to localStorage          |
-| Tailwind v4        | Utility CSS                                                    |
-| shadcn/ui          | Radix-based primitives so I don't hand-roll buttons and cards  |
-| Vitest + RTL       | Tests                                                          |
+| What              | Why                                                                          |
+| ----------------- | ---------------------------------------------------------------------------- |
+| React 19 + TS     | UI library. TypeScript because this is a Tech Lead role (more on this below) |
+| Vite              | Fast DX, native ESM                                                          |
+| TanStack Router   | File-based routing with type-safe params and loader prefetch                 |
+| TanStack Query v5 | Server state + 1h cache as required by the spec                              |
+| Zustand           | Cart count — small, simple, persisted to localStorage                        |
+| Tailwind v4       | Utility CSS                                                                  |
+| shadcn/ui         | Radix-based primitives so I don't hand-roll buttons and cards                |
+| Vitest + RTL      | Tests                                                                        |
 
 ## Architecture
 
