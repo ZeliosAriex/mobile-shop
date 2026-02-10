@@ -1,5 +1,23 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router'
+import type { QueryClient } from '@tanstack/react-query'
+import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
 
-export const Route = createRootRoute({
-  component: () => <Outlet />,
+import { Header } from '@/shared/components/Header'
+
+interface RouterContext {
+  queryClient: QueryClient
+}
+
+export const Route = createRootRouteWithContext<RouterContext>()({
+  component: RootLayout,
 })
+
+function RootLayout() {
+  return (
+    <div className='min-h-screen bg-white'>
+      <Header />
+      <main className='mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8'>
+        <Outlet />
+      </main>
+    </div>
+  )
+}
