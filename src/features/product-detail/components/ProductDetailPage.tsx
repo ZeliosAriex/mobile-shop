@@ -16,14 +16,14 @@ export function ProductDetailPage() {
   if (!product) return null
 
   return (
-    <div className='grid grid-cols-1 gap-8 md:grid-cols-2'>
+    <div className='grid grid-cols-1 gap-10 md:grid-cols-2'>
       <ProductImage
         src={product.imgUrl}
         alt={`${product.brand} ${product.model}`}
       />
-      <div className='space-y-6'>
+      <div className='space-y-8'>
         <ProductSpecs product={product} />
-        <Separator />
+        <Separator className='bg-zinc-200' />
         <ProductActions
           productId={product.id}
           colors={product.options.colors}

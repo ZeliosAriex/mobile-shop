@@ -6,9 +6,9 @@ type EmptyStateProps = {
 
 export function EmptyState({ message }: EmptyStateProps) {
   return (
-    <div className='flex flex-col items-center justify-center py-16 text-center'>
-      <Search className='text-muted-foreground/50 mb-4 size-12' />
-      <p className='text-muted-foreground text-sm'>{message}</p>
+    <div className='flex flex-col items-center justify-center py-20 text-center'>
+      <Search className='mb-4 size-10 text-zinc-300' strokeWidth={1} />
+      <p className='text-sm text-zinc-400'>{message}</p>
     </div>
   )
 }

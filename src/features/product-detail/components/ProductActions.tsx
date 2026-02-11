@@ -44,15 +44,20 @@ export function ProductActions({
   return (
     <div className='space-y-6'>
       <div className='space-y-2'>
-        <p className='text-muted-foreground text-sm'>Color</p>
+        <p className='text-xs tracking-wide uppercase text-zinc-400'>Color</p>
         <ToggleGroup
           type='single'
           variant='outline'
           value={selectedColor}
           onValueChange={(v) => v && setSelectedColor(v)}
+          className='justify-start'
         >
           {colors.map((color) => (
-            <ToggleGroupItem key={color.code} value={String(color.code)}>
+            <ToggleGroupItem
+              key={color.code}
+              value={String(color.code)}
+              className='border-zinc-300 text-xs tracking-wide uppercase data-[state=on]:bg-zinc-900 data-[state=on]:text-white'
+            >
               {color.name}
             </ToggleGroupItem>
           ))}
@@ -60,15 +65,22 @@ export function ProductActions({
       </div>
 
       <div className='space-y-2'>
-        <p className='text-muted-foreground text-sm'>Storage</p>
+        <p className='text-xs tracking-wide uppercase text-zinc-400'>
+          Storage
+        </p>
         <ToggleGroup
           type='single'
           variant='outline'
           value={selectedStorage}
           onValueChange={(v) => v && setSelectedStorage(v)}
+          className='justify-start'
         >
           {storages.map((storage) => (
-            <ToggleGroupItem key={storage.code} value={String(storage.code)}>
+            <ToggleGroupItem
+              key={storage.code}
+              value={String(storage.code)}
+              className='border-zinc-300 text-xs tracking-wide uppercase data-[state=on]:bg-zinc-900 data-[state=on]:text-white'
+            >
               {storage.name}
             </ToggleGroupItem>
           ))}
@@ -76,17 +88,18 @@ export function ProductActions({
       </div>
 
       <Button
-        className='w-full'
+        variant='outline'
         size='lg'
         disabled={!canAdd || isPending}
         onClick={handleAddToCart}
+        className='w-full border-zinc-900 text-xs tracking-widest uppercase hover:bg-zinc-900 hover:text-white disabled:border-zinc-200 disabled:text-zinc-300'
       >
         {isPending && <Loader2 className='animate-spin' />}
         Add to cart
       </Button>
 
       {isError && (
-        <p className='text-destructive text-center text-sm'>
+        <p className='text-center text-sm text-red-600'>
           Something went wrong. Please try again.
         </p>
       )}

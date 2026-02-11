@@ -23,7 +23,10 @@ export function ProductListPage() {
 
   return (
     <div>
-      <div className='mb-6 flex justify-end'>
+      <div className='mb-8 flex items-center justify-between gap-4'>
+        <p className='text-xs tracking-wide text-zinc-400'>
+          {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
+        </p>
         <SearchBar value={search} onChange={setSearch} />
       </div>
       {filtered.length > 0 ? (

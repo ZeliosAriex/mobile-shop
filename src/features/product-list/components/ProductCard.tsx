@@ -23,19 +23,23 @@ export function ProductCard({ product }: ProductCardProps) {
       onMouseEnter={handleMouseEnter}
       className='group block'
     >
-      <div className='border-border/40 overflow-hidden rounded-lg border transition-shadow group-hover:shadow-md'>
-        <div className='bg-muted/30 aspect-square p-4'>
+      <div className='overflow-hidden'>
+        <div className='aspect-[3/4] bg-zinc-50 p-6'>
           <img
             src={product.imgUrl}
             alt={`${product.brand} ${product.model}`}
-            className='size-full object-contain'
+            className='size-full object-contain transition-opacity group-hover:opacity-80'
             loading='lazy'
           />
         </div>
-        <div className='p-4'>
-          <p className='text-muted-foreground text-sm'>{product.brand}</p>
-          <p className='font-medium'>{product.model}</p>
-          <p className='mt-1 text-lg font-semibold'>{product.price} €</p>
+        <div className='py-3'>
+          <p className='text-xs tracking-wide uppercase text-zinc-400'>
+            {product.brand}
+          </p>
+          <p className='mt-0.5 text-sm text-zinc-900'>{product.model}</p>
+          <p className='mt-1 text-sm font-medium text-zinc-900'>
+            {product.price} €
+          </p>
         </div>
       </div>
     </Link>

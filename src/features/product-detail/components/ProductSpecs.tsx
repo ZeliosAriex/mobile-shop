@@ -5,9 +5,6 @@ type ProductSpecsProps = {
 }
 
 const specs = [
-  { label: 'Brand', key: 'brand' },
-  { label: 'Model', key: 'model' },
-  { label: 'Price', key: 'price', suffix: ' €' },
   { label: 'CPU', key: 'cpu' },
   { label: 'RAM', key: 'ram' },
   { label: 'OS', key: 'os' },
@@ -21,25 +18,29 @@ const specs = [
 
 export function ProductSpecs({ product }: ProductSpecsProps) {
   return (
-    <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-2'>
-      {specs.map((spec) => {
-        const { label, key } = spec
-        const suffix = 'suffix' in spec ? spec.suffix : undefined
-        const raw = product[key as keyof ProductDetail]
-        if (!raw || (typeof raw === 'object' && !Array.isArray(raw)))
-          return null
-        const value = Array.isArray(raw) ? raw.join(', ') : raw
+    <div>
+      <h1 className='text-2xl tracking-wide uppercase'>
+        {product.brand} {product.model}
+      </h1>
+      <p className='mt-2 text-lg text-zinc-500'>{product.price} €</p>
 
-        return (
-          <div key={key} className='col-span-2 flex justify-between'>
-            <dt className='text-muted-foreground text-sm'>{label}</dt>
-            <dd className='text-sm font-medium'>
-              {value}
-              {suffix}
-            </dd>
-          </div>
-        )
-      })}
-    </dl>
+      <dl className='mt-6 space-y-2.5'>
+        {specs.map(({ label, key }) => {
+          const raw = product[key as keyof ProductDetail]
+          if (!raw || (typeof raw === 'object' && !Array.isArray(raw)))
+            return null
+          const value = Array.isArray(raw) ? raw.join(', ') : raw
+
+          return (
+            <div key={key} className='flex justify-between'>
+              <dt className='text-xs tracking-wide uppercase text-zinc-400'>
+                {label}
+              </dt>
+              <dd className='text-sm text-zinc-900'>{value}</dd>
+            </div>
+          )
+        })}
+      </dl>
+    </div>
   )
 }

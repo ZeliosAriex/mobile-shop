@@ -9,16 +9,16 @@ export function ProductImage({ src, alt }: ProductImageProps) {
   const [error, setError] = useState(false)
 
   return (
-    <div className='bg-muted/30 flex items-center justify-center rounded-lg p-8'>
+    <div className='flex items-center justify-center bg-zinc-50 p-10'>
       {error ? (
-        <div className='text-muted-foreground flex size-64 items-center justify-center'>
+        <div className='flex size-64 items-center justify-center text-zinc-300'>
           <svg
             xmlns='http://www.w3.org/2000/svg'
             viewBox='0 0 24 24'
             fill='none'
             stroke='currentColor'
             strokeWidth='1'
-            className='size-24 opacity-30'
+            className='size-24'
           >
             <rect width='18' height='18' x='3' y='3' rx='2' />
             <circle cx='9' cy='9' r='2' />
@@ -29,7 +29,7 @@ export function ProductImage({ src, alt }: ProductImageProps) {
         <img
           src={src}
           alt={alt}
-          className='max-h-96 w-full object-contain'
+          className='max-h-[500px] w-full object-contain'
           onError={() => setError(true)}
         />
       )}
