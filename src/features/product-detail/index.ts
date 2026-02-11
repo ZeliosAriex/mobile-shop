@@ -1,3 +1,4 @@
+export { useProduct } from './hooks/useProduct'
 export {
   productDetailKeys,
   productDetailQueries,
