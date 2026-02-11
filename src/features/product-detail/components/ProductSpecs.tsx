@@ -14,8 +14,8 @@ const specs = [
   { label: 'Display', key: 'displayResolution' },
   { label: 'Battery', key: 'battery' },
   { label: 'Primary camera', key: 'primaryCamera' },
-  { label: 'Secondary camera', key: 'secondaryCamera' },
-  { label: 'Resolution', key: 'dpiResolution' },
+  { label: 'Secondary camera', key: 'secondaryCmera' },
+  { label: 'Dimensions', key: 'dimentions' },
   { label: 'Weight', key: 'weight' },
 ] as const
 
@@ -25,8 +25,10 @@ export function ProductSpecs({ product }: ProductSpecsProps) {
       {specs.map((spec) => {
         const { label, key } = spec
         const suffix = 'suffix' in spec ? spec.suffix : undefined
-        const value = product[key as keyof ProductDetail]
-        if (!value || typeof value === 'object') return null
+        const raw = product[key as keyof ProductDetail]
+        if (!raw || (typeof raw === 'object' && !Array.isArray(raw)))
+          return null
+        const value = Array.isArray(raw) ? raw.join(', ') : raw
 
         return (
           <div key={key} className='col-span-2 flex justify-between'>

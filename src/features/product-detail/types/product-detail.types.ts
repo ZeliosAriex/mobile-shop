@@ -13,8 +13,8 @@ export type ProductDetail = {
   displayResolution: string
   battery: string
   primaryCamera: string
-  secondaryCamera: string
-  dpiResolution: string
+  secondaryCmera: string | string[]
+  dimentions: string
   weight: string
   options: {
     colors: ColorOption[]
