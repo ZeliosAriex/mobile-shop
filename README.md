@@ -1,6 +1,10 @@
 # Mobile Shop
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/91283d38-6526-4185-a96d-d1851b4826f1/deploy-status)](https://app.netlify.com/projects/itx-mobile-shop/deploys)
+
 Mini e-commerce SPA for browsing and purchasing mobile devices. Built as a frontend technical assessment.
+
+**Live demo:** https://itx-mobile-shop.netlify.app
 
 ## Getting started
 
