@@ -21,4 +21,17 @@ describe('cartStore', () => {
     useCartStore.getState().setCount(7)
     expect(useCartStore.getState().count).toBe(7)
   })
+
+  it('increments count by the given amount', () => {
+    useCartStore.getState().setCount(2)
+    useCartStore.getState().incrementCount(3)
+    expect(useCartStore.getState().count).toBe(5)
+  })
+
+  it('accumulates count across multiple increments', () => {
+    useCartStore.getState().incrementCount(1)
+    useCartStore.getState().incrementCount(1)
+    useCartStore.getState().incrementCount(1)
+    expect(useCartStore.getState().count).toBe(3)
+  })
 })

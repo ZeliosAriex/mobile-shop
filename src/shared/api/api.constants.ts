@@ -15,7 +15,7 @@ export const QUERY_CONFIG = {
     product: 1000 * 60 * 60,
   },
   gcTime: {
-    product: 1000 * 60 * 60,
+    product: 1000 * 60 * 65,
   },
   retry: {
     default: 2,

@@ -24,7 +24,7 @@ export function ProductCard({ product }: ProductCardProps) {
       className='group block'
     >
       <div className='overflow-hidden'>
-        <div className='aspect-[3/4] bg-zinc-50 p-6'>
+        <div className='aspect-square bg-zinc-50 p-6'>
           <img
             src={product.imgUrl}
             alt={`${product.brand} ${product.model}`}
